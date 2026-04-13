@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real-Time Notifications</title>
+</head>
+<body>
+
+  <h2>🔔 Live Notifications</h2>
+  <ul id="notifications"></ul>
+
+  <!-- Socket.io client -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+  <script>
+    const socket = io("http://localhost:5000");
+
+    socket.on("connect", () => {
+      console.log("Connected:", socket.id);
+    });
+
+    socket.on("new_notification", (data) => {
+      console.log("New Notification:", data);
+
+      const li = document.createElement("li");
+      li.textContent = data.message;
+
+      document.getElementById("notifications").appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
